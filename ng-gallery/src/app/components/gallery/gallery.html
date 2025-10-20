@@ -1,0 +1,24 @@
+<div class="page">
+  <div class="header">
+    <h1 class="title">Galería</h1>
+    <p class="subtitle">Click en una imagen para ampliarla</p>
+  </div>
+
+  <section class="grid">
+    <app-photo-card
+      *ngFor="let p of photos"
+      [photo]="p"
+      (view)="open($event)">
+    </app-photo-card>
+  </section>
+</div>
+
+<!-- Modal -->
+<div class="overlay" *ngIf="selected" (click)="close()" (keydown.escape)="close()" tabindex="0">
+  <div (click)="$event.stopPropagation()">
+    <img class="zoom" [src]="selected!.src" [alt]="selected!.alt">
+    <div class="caption">{{ selected!.alt }}</div>
+  </div>
+  <button class="close" (click)="close()" aria-label="Cerrar">✕</button>
+</div>
+

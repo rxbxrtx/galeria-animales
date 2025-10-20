@@ -1,0 +1,30 @@
+:host { display: block; }
+.card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f3f4f6;
+  box-shadow: 0 6px 18px rgba(0,0,0,.08);
+  transform: translateZ(0);
+}
+.card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;        
+  object-fit: cover;
+  transition: transform .35s ease;
+  display: block;
+}
+.card:hover img { transform: scale(1.04); }
+
+figcaption {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: .6rem .8rem;
+  font-size: .95rem;
+  color: #fff;
+  background: linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,0));
+  text-shadow: 0 1px 2px rgba(0,0,0,.4);
+}
+
+
